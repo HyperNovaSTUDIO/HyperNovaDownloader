@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube MP3 Downloader | HyperNova</title>
+  <meta name="description" content="무료 유튜브 MP3 다운로드 사이트, 썸네일까지 자동 포함.">
+  <meta name="keywords" content="YouTube Downloader, MP3 변환, 유튜브 다운로드">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>🎵 HyperNova YouTube MP3 Downloader</h1>
+  <form method="POST">
+    <input type="url" name="youtube_url" placeholder="유튜브 링크 입력" required>
+    <button type="submit">다운로드</button>
+  </form>
+  <div class="ad">
+    <p>여기에 Google Ads 들어감</p>
+  </div>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+      {% for msg in messages %}
+        <li>{{ msg }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+</body>
+</html>
